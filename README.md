@@ -1,6 +1,6 @@
 # Orbe: Claude Code en tu Mac, desde el teléfono
 
-Un orbe en el escritorio de tu Mac que mantiene encendido `claude remote-control`, para que desde la app de Claude en el teléfono abras sesiones que trabajan **en tu computadora**: con tus archivos, tu terminal, tus programas y tu memoria de Claude.
+Un orbe en el escritorio de tu Mac que mantiene encendido `claude remote-control`, para que desde la app de Claude en el teléfono le pidas algo a Claude y lo haga **en tu computadora**: con tus archivos, tu terminal y tus programas. Es gratis, el código está aquí para que lo leas antes de instalarlo, y se instala pegándole un mensaje a Claude.
 
 ![El Orbe encendido y apagado, sobre fondo oscuro y claro](diseno/vista-previa.png)
 
@@ -12,7 +12,7 @@ Un orbe en el escritorio de tu Mac que mantiene encendido `claude remote-control
 |---|---|
 | **Orbe** (`/Applications/Orbe.app`) | Brilla mientras hay un Remote Control encendido (el suyo o uno que abras tú). Si no hay ninguno, un toque lo enciende en `~/proyectos`, dentro de tmux y sin ventanas. Se abre solo al iniciar sesión y gasta casi nada de CPU. |
 | **`~/proyectos` con acceso a toda tu carpeta de inicio** | Las sesiones del teléfono empiezan en `~/proyectos`, pero pueden trabajar en cualquier carpeta tuya. No se mueve ni se renombra ningún proyecto. |
-| **Memoria unida** | Las sesiones del Orbe recuerdan lo mismo que tus chats de siempre (Claude Code guarda la memoria por carpeta; aquí se enlazan). |
+| **Memoria compartida** | Las sesiones del Orbe recuerdan lo mismo que tus chats de Claude en la computadora. Claude Code guarda la memoria por carpeta, y aquí `~/proyectos` y tu carpeta de inicio pasan a compartir la misma. |
 | **Contexto compartido** (opcional) | Una sección en `~/.claude/CLAUDE.md` para escribir quién eres y en qué andas. Todas tus sesiones la leen. |
 
 El orbe se ve así:
@@ -38,6 +38,8 @@ y síguelas paso a paso. No muevas ninguno de mis proyectos.
 ```
 
 Claude revisa tu sistema, te hace dos preguntas, respalda lo que vaya a cambiar y te pide que hagas tú solo lo que requiere tu contraseña o tu cuenta. Tarda unos 10 minutos.
+
+Si antes quieres ver qué va a hacer, lee [`INSTALAR.md`](INSTALAR.md): son las mismas instrucciones que sigue Claude.
 
 ## En el teléfono
 
@@ -88,7 +90,7 @@ rm -rf /Applications/Orbe.app ~/Library/LaunchAgents/io.github.davidiriza-lab.or
 tmux -L orbe kill-server   # solo si también quieres apagar el Remote Control que arrancó el orbe
 ```
 
-Lo demás (la configuración de `~/proyectos`, la memoria unida y la sección de contexto) es tuyo y puedes dejarlo. Las copias de lo que había antes quedaron como `*.bak-<fecha>` y en `~/.claude/respaldos-memoria-<fecha>/`.
+Lo demás (la configuración de `~/proyectos`, la memoria compartida y la sección de contexto) es tuyo y puedes dejarlo. Las copias de lo que había antes quedaron como `*.bak-<fecha>` y en `~/.claude/respaldos-memoria-<fecha>/`.
 
 ## Licencia
 
